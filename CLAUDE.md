@@ -14,7 +14,7 @@ The repo is built up step by step, so most of the folders in ASSIGNMENT.md ("You
 - **Brand:** the campaign markets the 2nd edition of *The AI Agent Factory* (Panaversity), starting from https://agentfactory2.panaversity.org/five-horizons/ ("The Five Horizons: From Agent to Autonomous Economy"). Use it instead of the Kettlebird Tea / Steep Club sample, wherever ASSIGNMENT.md's prompts mention the sample. That includes the link `https://kettlebird.example/steep-club` and the email footer text.
 - **Brand rule to carry into `brand/voice.md`:** the Horizon 2-4 dates are forecasts. Always call them forecasts or indicative and never state them as fact. The page shows no price, buy link or launch date, so don't invent any. Use clearly marked placeholders.
 - **Lead groups:** replace the tea groups with reader segments. Keep exactly 3 groups of 8 and keep the CSV columns from Step 5.
-- **Nothing real is ever sent.** This course only tests the platform. Sending goes through the local Resend emulator (`npx emulate@0.12.3 start --service resend`, http://localhost:4000, run in a second terminal), only to `@resend.dev` addresses or the user's own. All lead emails are `@example.com`.
+- **Nothing real is ever sent.** This course only tests the platform. Sending goes through the local Resend emulator (`npx emulate@0.12.3 start --service resend`, http://localhost:4000, run in a second terminal), only to `@resend.dev` or `@example.com` addresses. All lead emails are `@example.com`. Since the Mailroom step, the user's own address is no longer a practice recipient.
 
 ## Commands
 
@@ -44,7 +44,8 @@ Folders:
 
 Rules:
 - Write in plain English.
-- Never send email to real people. The only exception: sending through Resend is allowed to Resend's test addresses (ending in `@resend.dev`) and to my own email address (`MY_EMAIL`). A guard (a hook, added in the next step) will enforce this.
+- Never send email to real people. Practice sends go only to `@example.com` and `@resend.dev`, and Mailroom's guard (`mailroom guard`, called by a hook) decides.
+- Fixed rules are checked by Mailroom (a hook runs `mailroom check` on every email file saved under `campaigns/`). Claude handles the judgment. If Mailroom reports a problem, fix it or ask me; never work around the hook.
 - Ask me before deleting anything.
 
 ## Brand voice
